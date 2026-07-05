@@ -572,7 +572,7 @@ export default function Assets() {
       if (error) {
         console.error('Save asset failed:', error.message)
         setSaveError(error.message.includes('total_invested')
-          ? 'Database missing total_invested column — run supabase/assets_total_invested.sql in Supabase.'
+          ? 'Database schema out of date — run supabase/schema.sql in Supabase SQL Editor.'
           : `Save failed: ${error.message}`)
         setSaving(false)
         return
@@ -581,7 +581,7 @@ export default function Assets() {
         saved = data[0]
         const savedInvested = resolveBrokerInvested(data[0])
         if (invested > 0 && savedInvested <= 0) {
-          setSaveError('Broker invested amount did not save. Run supabase/assets_total_invested.sql in Supabase SQL Editor, then try again.')
+          setSaveError('Save failed — run supabase/schema.sql in Supabase SQL Editor, then try again.')
           setSaving(false)
           return
         }
@@ -592,7 +592,7 @@ export default function Assets() {
       if (error) {
         console.error('Save asset failed:', error.message)
         setSaveError(error.message.includes('total_invested')
-          ? 'Database missing total_invested column — run supabase/assets_total_invested.sql in Supabase.'
+          ? 'Database schema out of date — run supabase/schema.sql in Supabase SQL Editor.'
           : `Save failed: ${error.message}`)
         setSaving(false)
         return
@@ -601,7 +601,7 @@ export default function Assets() {
         saved = data[0]
         const savedInvested = resolveBrokerInvested(data[0])
         if (Number(formToSave.total_invested || 0) > 0 && savedInvested <= 0) {
-          setSaveError('Broker invested amount did not save. Run supabase/assets_total_invested.sql in Supabase SQL Editor, then try again.')
+          setSaveError('Save failed — run supabase/schema.sql in Supabase SQL Editor, then try again.')
           setSaving(false)
           return
         }

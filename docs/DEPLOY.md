@@ -40,7 +40,7 @@ git push -u origin main
 
    | Name | Value |
    |------|--------|
-   | `NEXT_PUBLIC_SUPABASE_URL` | `https://bzxnlctnvxyhylpvvgwo.supabase.co` |
+   | `NEXT_PUBLIC_SUPABASE_URL` | `https://YOUR_PROJECT_REF.supabase.co` |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | from Supabase → Settings → API → `anon` `public` |
 
 6. Click **Deploy**
@@ -51,7 +51,7 @@ Your live URL will look like: `https://wealthvista-xxxx.vercel.app`
 
 ## 3. Supabase — auth URLs (required for Google login)
 
-Dashboard: [Auth URL Configuration](https://supabase.com/dashboard/project/bzxnlctnvxyhylpvvgwo/auth/url-configuration)
+Dashboard: [Auth URL Configuration](https://supabase.com/dashboard/project/YOUR_PROJECT_REF/auth/url-configuration)
 
 Replace `YOUR_VERCEL_URL` with your real Vercel URL (no trailing slash):
 
@@ -73,36 +73,17 @@ In [Google Cloud Console](https://console.cloud.google.com/) → **Credentials**
 - `https://YOUR_VERCEL_URL`
 
 **Authorized redirect URIs** — keep (do not change):
-- `https://bzxnlctnvxyhylpvvgwo.supabase.co/auth/v1/callback`
+- `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`
 
 Supabase handles the OAuth callback; your app only needs `/auth/callback` in Supabase redirect URLs (step 3).
 
 ---
 
-## 5. Database migrations (Supabase SQL Editor)
+## 5. Database schema (Supabase SQL Editor)
 
-Run these in order if not already applied on your production Supabase project:
+Open `supabase/schema.sql`, paste into **SQL Editor → Run** (once).
 
-```
-supabase/user_profiles.sql
-supabase/assets_mf_scheme.sql
-supabase/assets_mf_nav.sql
-supabase/assets_stock_symbol.sql
-supabase/assets_total_invested.sql
-supabase/assets_mf_mode.sql
-supabase/assets_property_loan.sql
-supabase/assets_property_costs.sql
-supabase/assets_property_acquisition.sql
-supabase/assets_lic_premium.sql
-supabase/assets_lic_policy_terms.sql
-supabase/assets_import_metadata.sql
-supabase/asset_history.sql
-supabase/goal_asset_allocations.sql
-supabase/goal_asset_allocations_dates.sql
-supabase/goals_recurrence.sql
-```
-
-Open each file, paste into **SQL Editor → Run**.
+Safe to re-run — only applies missing tables, columns, and policies.
 
 ---
 
@@ -140,7 +121,7 @@ Open each file, paste into **SQL Editor → Run**.
 | Blank page / Supabase errors | Check env vars on Vercel; redeploy after adding them |
 | Google login fails | Supabase redirect URLs + Google origins (steps 3–4) |
 | `redirect_uri_mismatch` | Google redirect must be Supabase URL, not Vercel |
-| Save asset fails (column missing) | Run SQL migrations (step 5) |
+| Save asset fails (column missing) | Run `supabase/schema.sql` (step 5) |
 | Works locally, not on Vercel | Vercel env vars must match `.env.local` keys |
 
 ---

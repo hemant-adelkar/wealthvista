@@ -1,6 +1,6 @@
 # Supabase Auth Setup — WealthVista
 
-Project URL: `https://bzxnlctnvxyhylpvvgwo.supabase.co`
+Project URL: `https://YOUR_PROJECT_REF.supabase.co`
 
 ---
 
@@ -25,15 +25,15 @@ This means **Google is not turned on** in Supabase. Fix below (Section 1).
    - Application type: **Web application**
    - **Authorized JavaScript origins:**
      - `http://localhost:3000`
-     - `https://bzxnlctnvxyhylpvvgwo.supabase.co`
+     - `https://YOUR_PROJECT_REF.supabase.co`
    - **Authorized redirect URIs:**
-     - `https://bzxnlctnvxyhylpvvgwo.supabase.co/auth/v1/callback`
+     - `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`
 5. Copy **Client ID** and **Client Secret**
 
 ### Step B — Supabase Dashboard
 
 **Direct link (your project):**  
-https://supabase.com/dashboard/project/bzxnlctnvxyhylpvvgwo/auth/providers
+https://supabase.com/dashboard/project/YOUR_PROJECT_REF/auth/providers
 
 #### How to find it in the UI
 
@@ -59,7 +59,7 @@ If you only see **Users**, **Policies**, or **Hooks** under Authentication, clic
 #### Still don’t see Google?
 
 - Confirm you opened the **project** (WealthVista), not the org home page
-- Project ref must match `.env.local`: `bzxnlctnvxyhylpvvgwo`
+- Project ref must match `.env.local`: `YOUR_PROJECT_REF`
 - Try a different browser or incognito (cached old UI)
 - You need **Owner** or **Admin** role on the project to edit providers
 
@@ -67,7 +67,7 @@ If you only see **Users**, **Policies**, or **Hooks** under Authentication, clic
 ### Step C — Redirect URLs (Supabase)
 
 **Direct link:**  
-https://supabase.com/dashboard/project/bzxnlctnvxyhylpvvgwo/auth/url-configuration
+https://supabase.com/dashboard/project/YOUR_PROJECT_REF/auth/url-configuration
 
 1. **Site URL:** `http://localhost:3000` (dev)
 3. **Redirect URLs** — add:
